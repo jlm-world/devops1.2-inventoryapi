@@ -1,17 +1,26 @@
-
-
-```markdown
 # Project 2 — Inventory API
 
 A containerized REST API for inventory management, built with Python Flask and PostgreSQL, running inside Docker containers.
 
 This is my second hands-on DevOps project. The goal was to build a full-stack application and package it so it runs exactly the same on any machine using a single command, while practicing real Git workflows.
 
+
 ![Inventory API](https://raw.githubusercontent.com/jlm-world/devops1.2-inventoryapi/main/ss/api.png)
 
 Inventory API returning live JSON data.
 
 ![Docker Containers](https://raw.githubusercontent.com/jlm-world/devops1.2-inventoryapi/main/ss/docker.png)
+=======
+<img src="sshots/api.png" width="520" alt="Inventory API returning JSON data" />
+
+Inventory API returning live JSON data.
+
+<img src="sshots/docker.png" width="820" alt="Docker containers running" />
+
+Docker containers running locally.
+
+<img src="sshots/test.png" width="820" alt="Automated tests passing" />
+>>>>>>> bedd64c80dc8536775c4eea9f7fe3bc4ede37191
 
 Docker containers running locally.
 
@@ -38,9 +47,13 @@ All automated tests passing.
 
 ## Project Structure
 
+<<<<<<< HEAD
 ```text
+=======
+```
+>>>>>>> bedd64c80dc8536775c4eea9f7fe3bc4ede37191
 project-2-inventory/
-├── ss/
+├── sshots/
 │   ├── api.png
 │   ├── docker.png
 │   └── test.png
@@ -110,4 +123,7 @@ Most of the learning in this project came from debugging Docker networks, fixing
 
 ---
 Status: Completed
+<<<<<<< HEAD
 ```
+=======
+>>>>>>> bedd64c80dc8536775c4eea9f7fe3bc4ede37191
