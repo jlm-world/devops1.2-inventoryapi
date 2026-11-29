@@ -7,22 +7,18 @@ A containerized REST API for inventory management, built with Python Flask and P
 
 This is my second hands-on DevOps project. The goal was to build a full-stack application and package it so it runs exactly the same on any machine using a single command, while practicing real Git workflows.
 
-<p align="center">
-  <img src="ss/api.png" width="320" alt="Inventory API returning JSON data" /><br/>
-  <em>Inventory API returning live JSON data.</em>
-</p>
+![Inventory API](https://raw.githubusercontent.com/jlm-world/devops1.2-inventoryapi/main/ss/api.png)
 
-<p align="center">
-  <img src="ss/docker.png" width="320" alt="Docker containers running" /><br/>
-  <em>Docker containers running locally.</em>
-</p>
+Inventory API returning live JSON data.
 
-<p align="center">
-  <img src="ss/test.png" width="320" alt="Automated tests passing" /><br/>
-  <em>All automated tests passing.</em>
-</p>
+![Docker Containers](https://raw.githubusercontent.com/jlm-world/devops1.2-inventoryapi/main/ss/docker.png)
 
-All automated tests passing.
+Docker containers running locally.
+
+![Automated Tests](https://raw.githubusercontent.com/jlm-world/devops1.2-inventoryapi/main/ss/test.png)
+
+
+All automated tests passing. 
 
 ## Overview
 
@@ -42,6 +38,7 @@ All automated tests passing.
 
 ## Project Structure
 
+```text
 project-2-inventory/
 ├── ss/
 │   ├── api.png
@@ -58,6 +55,7 @@ project-2-inventory/
 ├── Makefile
 ├── README.md
 └── requirements.txt
+```
 
 ## Setup & Run
 
@@ -82,7 +80,7 @@ make test
 
 The image is publicly available:
 
-```
+```text
 mfraj1/inventory-api:latest
 ```
 Link: [https://hub.docker.com/r/mfraj1/inventory-api](https://hub.docker.com/r/mfraj1/inventory-api)
