@@ -1,41 +1,88 @@
+
+
+```markdown
 # Project 2 — Inventory API
 
-A containerized REST API for inventory management, built with Flask and PostgreSQL, running inside Docker containers.
+A containerized REST API for inventory management, built with Python Flask and PostgreSQL, running inside Docker containers.
 
----
+This is my second hands-on DevOps project. The goal was to build a full-stack application and package it so it runs exactly the same on any machine using a single command, while practicing real Git workflows.
 
-## Live API
+<img src="ss/api.png" width="320" alt="Inventory API returning JSON data" />
 
-[https://3.111.37.122:5000/products](https://3.111.37.122:5000/products)
+Inventory API returning live JSON data.
+
+<img src="ss/docker.png" width="320" alt="Docker containers running" />
+
+Docker containers running locally.
+
+<img src="ss/test.png" width="320" alt="Automated tests passing" />
+
+All automated tests passing.
 
 ## Overview
 
-This project demonstrates containerization of a full-stack application using Docker and Docker Compose. It includes a Flask API with full CRUD operations, a PostgreSQL database, persistent storage, and environment-based configuration.
+- **Infrastructure:** Docker, Docker Compose
+- **Application:** Python 3.10, Flask (REST API, Full CRUD)
+- **Database:** PostgreSQL 16, running in a container
+- **Testing:** Pytest, automated via Makefile
+- **Registry:** Docker Hub (`mfraj1/inventory-api:latest`)
+- **Security:** `.env` file for database credentials, no secrets stored in code
 
----
+## How It Works
 
-## Tech Stack
+1. A user sends an HTTP request (GET, POST, PUT, DELETE) to the Flask API on port `5000`.
+2. The Flask API uses environment variables from the `.env` file to authenticate with the PostgreSQL container.
+3. The PostgreSQL container reads and writes data to a persistent Docker volume.
+4. The API returns the JSON response, and the entire stack can be spun up with one command: `docker compose up --build`.
 
-- Python 3.10
-- Flask
-- PostgreSQL 16
-- Docker
-- Docker Compose
-- Git & GitHub
-- Docker Hub
+## Project Structure
 
----
+```
+project-2-inventory/
+├── ss/
+│   ├── api.png
+│   ├── docker.png
+│   └── test.png
+├── tests/
+│   └── test_app.py
+├── .env
+├── app.py
+├── architecture.md
+├── docker-compose.yml
+├── Dockerfile
+├── init.sql
+├── Makefile
+├── README.md
+└── requirements.txt
+```
 
-## Architecture
+## Setup & Run
 
-The application consists of two services:
+```bash
+# Start the containers
+docker compose up --build -d
 
-- **Flask API** — handles HTTP requests and business logic
-- **PostgreSQL** — persistent data storage
+# Verify the API is running
+curl http://localhost:5000/products
+```
 
-Both services run in separate containers, connected via a Docker network. Database data is persisted using a named Docker volume.
+## Testing
 
----
+The application includes automated tests to verify the API is running correctly. 
+
+Run the tests using the Makefile:
+```bash
+make test
+```
+
+## Docker Hub
+
+The image is publicly available:
+
+```
+mfraj1/inventory-api:latest
+```
+Link: [https://hub.docker.com/r/mfraj1/inventory-api](https://hub.docker.com/r/mfraj1/inventory-api)
 
 ## API Endpoints
 
@@ -47,61 +94,19 @@ Both services run in separate containers, connected via a Docker network. Databa
 | PUT | `/products/<id>` | Update an existing product |
 | DELETE | `/products/<id>` | Delete a product |
 
----
+## What I Learned
 
-## Setup Instructions
+- Containerizing a multi-tier application using Dockerfiles
+- Orchestrating multiple containers with Docker Compose
+- Managing persistent data using Docker volumes
+- Using `.env` files to keep database credentials out of the source code
+- Writing automated tests using Pytest and running them via Makefile
+- Practicing real-world Git: branching, Pull Requests, and resolving merge conflicts
 
-### Prerequisites
+## Notes
 
-- Docker
-- Docker Compose
-
-### Steps
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/jlm-world/devops1.2-inventoryapi.git
-cd devops1.2-inventoryapi
-```
-
-2. Create a `.env` file with the following variables:
-
-```bash
-POSTGRES_USER=inventory
-POSTGRES_PASSWORD=inventorypass
-POSTGRES_DB=inventory
-```
-
-3. Build and start the containers:
-
-```bash
-docker compose up --build -d
-```
-
-4. Verify the API is running:
-
-```bash
-curl http://localhost:5000/products
-```
+Most of the learning in this project came from debugging Docker networks, fixing Python indentation errors, and figuring out how to run tests inside a container. Fixing those issues made the concepts much clearer than just following a tutorial.
 
 ---
-
-## Docker Hub
-
-The image is publicly available:
-
-```bash
-mfraj1/inventory-api:latest
+Status: Completed
 ```
-
-Link: [https://hub.docker.com/r/mfraj1/inventory-api](https://hub.docker.com/r/mfraj1/inventory-api)
-
----
-
-## Project Status
-
-✅ Complete — runs locally with `docker compose up --build`
-# Trigger workflow
-# Test auto-deploy
-# Trigger full pipeline test

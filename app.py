@@ -9,19 +9,16 @@ app = Flask(__name__)
 
 def get_db_connection():
     return psycopg2.connect(
-
-        host="db",
-database=os.getenv("POSTGRES_DB"),
-    user=os.getenv("POSTGRES_USER"),
-    password=os.getenv("POSTGRES_PASSWORD")
-
-
+        host=os.getenv("DB_HOST", "inventory-db"),
+        database=os.getenv("POSTGRES_DB"),
+        user=os.getenv("POSTGRES_USER"),
+        password=os.getenv("POSTGRES_PASSWORD")
     )
 
 
 @app.route("/")
 def home():
-    return "Inventoryapi API is running!"
+    return "Inventory API is running!"
 
 
 @app.route("/products")
