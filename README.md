@@ -37,7 +37,6 @@ All automated tests passing.
 
 ## Project Structure
 
-```
 project-2-inventory/
 ├── ss/
 │   ├── api.png
@@ -54,7 +53,6 @@ project-2-inventory/
 ├── Makefile
 ├── README.md
 └── requirements.txt
-```
 
 ## Setup & Run
 
