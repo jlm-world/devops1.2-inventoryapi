@@ -7,15 +7,15 @@ A containerized REST API for inventory management, built with Python Flask and P
 
 This is my second hands-on DevOps project. The goal was to build a full-stack application and package it so it runs exactly the same on any machine using a single command, while practicing real Git workflows.
 
-<img src="ss/api.png" width="320" alt="Inventory API returning JSON data" />
+<img src="sshots/api.png" width="320" alt="Inventory API returning JSON data" />
 
 Inventory API returning live JSON data.
 
-<img src="ss/docker.png" width="320" alt="Docker containers running" />
+<img src="sshots/docker.png" width="320" alt="Docker containers running" />
 
 Docker containers running locally.
 
-<img src="ss/test.png" width="320" alt="Automated tests passing" />
+<img src="sshots/test.png" width="320" alt="Automated tests passing" />
 
 All automated tests passing.
 
