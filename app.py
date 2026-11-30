@@ -18,7 +18,7 @@ def get_db_connection():
 
 @app.route("/")
 def home():
-    return "Inventory API is not running!"
+    return "Inventory API is noti running!"
 
 
 @app.route("/products")

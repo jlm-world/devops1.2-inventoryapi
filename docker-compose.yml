@@ -11,7 +11,7 @@ services:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
   web:
-    build: .
+    image: mfraj1/inventory-api:latest
     container_name: inventory-api
     ports:
       - "5000:5000"
