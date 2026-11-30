@@ -40,6 +40,14 @@ jobs:
           script: |
             export TERM=xterm
             cd ~/project-2-inventory
+            
+            # Download the latest docker-compose.yml from GitHub to the server
+            curl -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+                 -H "Accept: application/vnd.github.v3.raw" \
+                 -L https://api.github.com/repos/jlm-world/devops1.2-inventoryapi/contents/docker-compose.yml \
+                 -o docker-compose.yml
+                 
+            # Restart the containers with the new file
             docker-compose down
             docker-compose pull
             docker-compose up -d
